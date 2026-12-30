@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JRG Express - Aceh Daily Travel Schedule</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            navy: '#0f172a',
+                            blue: '#1e3a8a',
+                            gold: '#f59e0b',
+                            goldHover: '#d97706',
+                            light: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-light text-slate-800 font-sans antialiased">
+
+    <!-- Navbar -->
+    <header class="bg-brand-navy text-white sticky top-0 z-40 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-gold text-brand-navy flex items-center justify-center font-extrabold text-lg shadow">
+                    JRG
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight tracking-tight">JRG Express</h1>
+                    <p class="text-[11px] text-slate-300">Aceh Daily Intercity Travel</p>
+                </div>
+            </div>
+            <a href="#schedule" class="bg-brand-gold hover:bg-brand-goldHover text-brand-navy text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition-all shadow">
+                View Schedule
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-brand-navy via-slate-900 to-brand-blue text-white py-12 sm:py-16 px-4">
+        <div class="max-w-7xl mx-auto text-center space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-brand-gold text-xs font-semibold">
+                <i class="fa-solid fa-clock"></i> Departures Every Day at 12:00 PM &amp; 12:00 AM
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl mx-auto leading-tight">
+                Reliable Daily Travel Across <span class="text-brand-gold">Aceh &amp; Medan</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
+                No searching needed. Choose your route directly from our daily schedule table below for Banda Aceh, Aceh Barat (Meulaboh), Medan, and Lhokseumawe.
+            </p>
+        </div>
+    </section>
+
+    <!-- Daily Schedule Table Section -->
+    <main id="schedule" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+                <h3 class="text-2xl font-extrabold text-brand-navy">Daily Departure Schedule</h3>
+                <p class="text-sm text-slate-600 mt-1">Fixed departures from every starting point at <strong>12:00 PM (Noon)</strong> and <strong>12:00 AM (Midnight)</strong>.</p>
+            </div>
+            <!-- Quick Filter Tabs -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterRoutes('all', this)" class="filter-btn bg-brand-navy text-white text-xs font-bold px-4 py-2 rounded-xl transition-all">All Routes</button>
+                <button onclick="filterRoutes('aceh-barat', this)" class="filter-btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 text-xs font-bold px-4 py-2 rounded-xl transition-all">Aceh Barat</button>
+                <button onclick="filterRoutes('medan', this)" class="filter-btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 text-xs font-bold px-4 py-2 rounded-xl transition-all">Medan</button>
+                <button onclick="filterRoutes('lhokseumawe', this)" class="filter-btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 text-xs font-bold px-4 py-2 rounded-xl transition-all">Lhokseumawe</button>
+            </div>
+        </div>
+
+        <!-- Responsive Table Card -->
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                            <th class="py-4 px-5">Route &amp; Direction</th>
+                            <th class="py-4 px-5">Est. Duration</th>
+                            <th class="py-4 px-5">Daily Departures</th>
+                            <th class="py-4 px-5">Fare / Seat</th>
+                            <th class="py-4 px-5 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleTableBody" class="divide-y divide-slate-100 text-sm">
+                        <!-- Rows populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-navy text-slate-400 py-8 px-4 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <p>&copy; 2026 <strong class="text-white">JRG Express Aceh</strong>. All rights reserved.</p>
+            <p>Admin WhatsApp (Example): <strong class="text-brand-gold">0812-3456-7890</strong></p>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+            <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-lg">Reserve Your Seat</h3>
+                    <p id="modalRouteText" class="text-xs text-brand-gold font-medium"></p>
+                </div>
+                <button onclick="closeBookingModal()" class="text-slate-300 hover:text-white p-1.5 rounded-lg transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="bookingForm" onsubmit="submitBooking(event)" class="p-6 space-y-4">
+                <input type="hidden" id="bookingRoute">
+                <input type="hidden" id="bookingUnitPrice">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Full Name</label>
+                    <input type="text" id="passengerName" required placeholder="e.g. Teuku Fadli" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold focus:border-brand-gold outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Phone / WhatsApp</label>
+                    <input type="tel" id="passengerPhone" required placeholder="e.g. 081234567890" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold focus:border-brand-gold outline-none text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Departure Time</label>
+                        <select id="departureTime" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold focus:border-brand-gold outline-none text-sm bg-white">
+                            <option value="12:00 PM (Noon)">12:00 PM (Noon)</option>
+                            <option value="12:00 AM (Midnight)">12:00 AM (Midnight)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Seats</label>
+                        <input type="number" id="seatCount" min="1" max="10" value="1" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold focus:border-brand-gold outline-none text-sm">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-brand-gold hover:bg-brand-goldHover text-brand-navy font-bold py-3 rounded-xl shadow-md transition-all">
+                    Generate Payment Code
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Code & Proof Modal (Two-Column Layout) -->
+    <div id="paymentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+            <!-- Modal Header -->
+            <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg leading-tight">Payment Instructions</h3>
+                        <p class="text-xs text-slate-300">Complete your transfer &amp; send proof to our admin</p>
+                    </div>
+                </div>
+                <button onclick="closePaymentModal()" class="text-slate-300 hover:text-white p-1.5 rounded-lg transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Two-Column Body: Admin Contact (Left) | Payment Code (Right) -->
+            <div class="grid md:grid-cols-12">
+                <!-- LEFT: Admin Proof Submission Info -->
+                <div class="md:col-span-5 bg-slate-50 p-6 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider">Step 2: Verify</span>
+                            <h4 class="font-bold text-brand-navy text-base mt-1">Send Payment Proof</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                After transferring, please send a screenshot or photo of your receipt directly to our admin WhatsApp below so we can issue your e-ticket.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+                            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Admin WhatsApp (Example)</p>
+                            <div class="flex items-center justify-between mt-1">
+                                <p id="adminPhoneText" class="font-mono font-bold text-brand-navy text-base">0812-3456-7890</p>
+                                <button type="button" onclick="copyText('081234567890', 'Admin number copied!')" class="text-xs text-brand-blue hover:text-brand-navy font-semibold px-2 py-1 rounded-md hover:bg-slate-100 transition-colors">
+                                    <i class="fa-regular fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">JRG Express Ticketing Admin</p>
+                        </div>
+                    </div>
+
+                    <a id="waProofLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-md transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Send Proof via WhatsApp
+                    </a>
+                </div>
+
+                <!-- RIGHT: Virtual Account / Payment Code Details -->
+                <div class="md:col-span-7 p-6 space-y-5">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider">Step 1: Transfer</span>
+                        <h4 class="font-bold text-brand-navy text-base mt-1">Company Virtual Account</h4>
+                    </div>
+
+                    <!-- VA Code Box -->
+                    <div class="bg-brand-light border-2 border-dashed border-brand-blue/30 rounded-xl p-4">
+                        <div class="flex items-center justify-between text-xs text-slate-600 mb-1">
+                            <span class="font-semibold">Bank BSI / Mandiri Virtual Account</span>
+                            <span id="bookingRefCode" class="font-mono text-brand-blue font-bold">#JRG-0000</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-3">
+                            <p id="vaNumberText" class="font-mono text-xl sm:text-2xl font-extrabold text-brand-navy tracking-wider">8801 2026 0000 00</p>
+                            <button type="button" onclick="copyVaCode()" class="shrink-0 bg-brand-navy hover:bg-brand-gold hover:text-brand-navy text-white text-xs font-bold px-3 py-2 rounded-lg transition-all">
+                                <i class="fa-regular fa-copy mr-1"></i> Copy
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-1.5">Account Name: <strong>PT. JRG Express Aceh</strong></p>
+                    </div>
+
+                    <!-- Booking Summary -->
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Passenger</span>
+                            <span id="payPassenger" class="font-semibold text-brand-navy"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Route</span>
+                            <span id="payRoute" class="font-semibold text-brand-navy"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Departure</span>
+                            <span id="payTime" class="font-semibold text-brand-navy"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Seats</span>
+                            <span id="paySeats" class="font-semibold text-brand-navy"></span>
+                        </div>
+                        <div class="border-t border-slate-200 pt-2 mt-2 flex justify-between items-center text-sm">
+                            <span class="font-bold text-slate-700">Total Amount</span>
+                            <span id="payTotal" class="font-extrabold text-brand-navy text-base"></span>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="closePaymentModal()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm py-2.5 rounded-xl transition-colors">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Toast / Message Box (No alert()) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-brand-navy text-white px-5 py-4 rounded-2xl shadow-2xl border border-brand-gold/40 flex items-start gap-3">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-xl mt-0.5"></i>
+        <div>
+            <p id="toastTitle" class="font-bold text-sm">Success</p>
+            <p id="toastMessage" class="text-xs text-slate-300 mt-1"></p>
+        </div>
+    </div>
+
+    <script>
+        // Complete daily schedule data for all 3 destinations in BOTH directions
+        const schedules = [
+            {
+                id: 'aceh-barat',
+                corridor: 'Banda Aceh ⇄ Aceh Barat',
+                from: 'Banda Aceh',
+                to: 'Aceh Barat (Meulaboh)',
+                duration: '± 5 Hours',
+                fare: 'Rp 150.000',
+                price: 150000,
+                badge: 'West Coast'
+            },
+            {
+                id: 'aceh-barat',
+                corridor: 'Aceh Barat ⇄ Banda Aceh',
+                from: 'Aceh Barat (Meulaboh)',
+                to: 'Banda Aceh',
+                duration: '± 5 Hours',
+                fare: 'Rp 150.000',
+                price: 150000,
+                badge: 'Return'
+            },
+            {
+                id: 'medan',
+                corridor: 'Banda Aceh ⇄ Medan',
+                from: 'Banda Aceh',
+                to: 'Medan (Ringroad)',
+                duration: '± 10 Hours',
+                fare: 'Rp 250.000',
+                price: 250000,
+                badge: 'Express'
+            },
+            {
+                id: 'medan',
+                corridor: 'Medan ⇄ Banda Aceh',
+                from: 'Medan (Ringroad)',
+                to: 'Banda Aceh',
+                duration: '± 10 Hours',
+                fare: 'Rp 250.000',
+                price: 250000,
+                badge: 'Return'
+            },
+            {
+                id: 'lhokseumawe',
+                corridor: 'Banda Aceh ⇄ Lhokseumawe',
+                from: 'Banda Aceh',
+                to: 'Lhokseumawe',
+                duration: '± 5.5 Hours',
+                fare: 'Rp 160.000',
+                price: 160000,
+                badge: 'East Coast'
+            },
+            {
+                id: 'lhokseumawe',
+                corridor: 'Lhokseumawe ⇄ Banda Aceh',
+                from: 'Lhokseumawe',
+                to: 'Banda Aceh',
+                duration: '± 5.5 Hours',
+                fare: 'Rp 160.000',
+                price: 160000,
+                badge: 'Return'
+            }
+        ];
+
+        // Render table rows
+        function renderSchedule(filter = 'all') {
+            const tbody = document.getElementById('scheduleTableBody');
+            const filtered = filter === 'all' ? schedules : schedules.filter(s => s.id === filter);
+
+            tbody.innerHTML = filtered.map(item => `
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="py-4 px-5">
+                        <div class="font-bold text-brand-navy">${item.from} <span class="text-brand-gold mx-1">→</span> ${item.to}</div>
+                        <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold uppercase tracking-wide">${item.badge}</span>
+                    </td>
+                    <td class="py-4 px-5 text-slate-600 whitespace-nowrap">${item.duration}</td>
+                    <td class="py-4 px-5">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold whitespace-nowrap">
+                                <i class="fa-solid fa-sun"></i> 12:00 PM
+                            </span>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold whitespace-nowrap">
+                                <i class="fa-solid fa-moon"></i> 12:00 AM
+                            </span>
+                        </div>
+                    </td>
+                    <td class="py-4 px-5 font-bold text-brand-navy whitespace-nowrap">${item.fare}</td>
+                    <td class="py-4 px-5 text-right">
+                        <button onclick="openBookingModal('${item.from} → ${item.to}', ${item.price})" class="bg-brand-navy hover:bg-brand-gold hover:text-brand-navy text-white text-xs font-bold px-4 py-2 rounded-xl transition-all shadow-sm whitespace-nowrap">
+                            Book Seat
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Handle filter buttons
+        function filterRoutes(filter, btnElement) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-navy', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+            btnElement.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            btnElement.classList.add('bg-brand-navy', 'text-white');
+            renderSchedule(filter);
+        }
+
+        // Modal controls
+        function openBookingModal(routeLabel, unitPrice) {
+            document.getElementById('bookingRoute').value = routeLabel;
+            document.getElementById('bookingUnitPrice').value = unitPrice;
+            document.getElementById('modalRouteText').textContent = routeLabel;
+            const modal = document.getElementById('bookingModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openPaymentModal() {
+            const modal = document.getElementById('paymentModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePaymentModal() {
+            const modal = document.getElementById('paymentModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Format currency in Indonesian Rupiah
+        function formatRupiah(amount) {
+            return 'Rp ' + Number(amount).toLocaleString('id-ID');
+        }
+
+        // Copy helper using execCommand for iframe compatibility
+        function copyText(text, message) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Copied!', message);
+        }
+
+        function copyVaCode() {
+            const rawVa = document.getElementById('vaNumberText').textContent.replace(/\s+/g, '');
+            copyText(rawVa, 'Virtual Account payment code copied to clipboard.');
+        }
+
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('hidden');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4500);
+        }
+
+        // Handle booking submission & display Payment Code Modal
+        function submitBooking(event) {
+            event.preventDefault();
+            const route = document.getElementById('bookingRoute').value;
+            const unitPrice = parseInt(document.getElementById('bookingUnitPrice').value, 10) || 0;
+            const name = document.getElementById('passengerName').value.trim();
+            const phone = document.getElementById('passengerPhone').value.trim();
+            const time = document.getElementById('departureTime').value;
+            const seats = parseInt(document.getElementById('seatCount').value, 10) || 1;
+            const totalAmount = unitPrice * seats;
+
+            // Generate a unique booking reference & company Virtual Account code
+            const rand4 = Math.floor(1000 + Math.random() * 9000);
+            const rand6 = Math.floor(100000 + Math.random() * 900000);
+            const refCode = `#JRG-${rand4}`;
+            const vaDisplay = `8801 ${rand4} ${String(rand6).slice(0, 4)} ${String(rand6).slice(4)}`;
+
+            // Populate Payment Modal
+            document.getElementById('bookingRefCode').textContent = refCode;
+            document.getElementById('vaNumberText').textContent = vaDisplay;
+            document.getElementById('payPassenger').textContent = `${name} (${phone})`;
+            document.getElementById('payRoute').textContent = route;
+            document.getElementById('payTime').textContent = time;
+            document.getElementById('paySeats').textContent = `${seats} Seat(s)`;
+            document.getElementById('payTotal').textContent = formatRupiah(totalAmount);
+
+            // Prepare WhatsApp proof link to example admin number
+            const adminWa = '6281234567890';
+            const waText = encodeURIComponent(
+                `Hello JRG Express Admin,\nI have completed my transfer for booking ${refCode}.\n\n` +
+                `Name: ${name}\nRoute: ${route}\nDeparture: ${time}\nSeats: ${seats}\n` +
+                `Total: ${formatRupiah(totalAmount)}\nVA Code: ${vaDisplay.replace(/\s+/g, '')}\n\n` +
+                `Here is my payment proof:`
+            );
+            document.getElementById('waProofLink').href = `https://wa.me/${adminWa}?text=${waText}`;
+
+            // Close booking form and open Payment Code modal
+            closeBookingModal();
+            document.getElementById('bookingForm').reset();
+            openPaymentModal();
+        }
+
+        // Initialize table on load
+        renderSchedule('all');
+    </script>
+</body>
+</html>
